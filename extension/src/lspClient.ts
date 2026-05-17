@@ -3,7 +3,6 @@ import {
   LanguageClient,
   LanguageClientOptions,
   ServerOptions,
-  TransportKind,
   CloseAction,
   ErrorAction,
   RevealOutputChannelOn,
@@ -133,7 +132,6 @@ export class UnrealLspClient {
     const serverOptions: ServerOptions = {
       command: this.clangdPath,
       args,
-      transport: TransportKind.stdio,
       options: {
         cwd: this.workspaceRoot,
       },
