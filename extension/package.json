@@ -1,0 +1,180 @@
+{
+  "name": "vscode-cpp-unreal",
+  "displayName": "C++ Unreal Engine IntelliSense",
+  "description": "C++ IntelliSense for Unreal Engine 5 projects, powered by clangd",
+  "version": "0.1.0",
+  "publisher": "Incanta",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Incanta/vscode-cpp-unreal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Incanta/vscode-cpp-unreal/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages", "Linters", "Other"],
+  "keywords": ["unreal", "unreal engine", "c++", "intellisense", "clangd"],
+  "activationEvents": [
+    "workspaceContains:**/*.uproject"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "unrealCpp.restartLanguageServer",
+        "title": "Restart Language Server",
+        "category": "Unreal C++"
+      },
+      {
+        "command": "unrealCpp.regenerateCompileCommands",
+        "title": "Regenerate Compile Commands",
+        "category": "Unreal C++"
+      },
+      {
+        "command": "unrealCpp.clearIndex",
+        "title": "Clear clangd Index",
+        "category": "Unreal C++"
+      },
+      {
+        "command": "unrealCpp.showIndexStatus",
+        "title": "Show Index Status",
+        "category": "Unreal C++"
+      },
+      {
+        "command": "unrealCpp.runUHT",
+        "title": "Run Unreal Header Tool",
+        "category": "Unreal C++"
+      },
+      {
+        "command": "unrealCpp.switchTarget",
+        "title": "Switch Build Target",
+        "category": "Unreal C++"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Unreal C++ IntelliSense",
+      "properties": {
+        "unrealCpp.enginePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Unreal Engine root directory. Auto-detected if empty.",
+          "scope": "window"
+        },
+        "unrealCpp.buildTarget": {
+          "type": "string",
+          "default": "Editor",
+          "enum": ["Editor", "Game", "Server"],
+          "description": "Build target type for compile commands generation.",
+          "scope": "window"
+        },
+        "unrealCpp.buildConfiguration": {
+          "type": "string",
+          "default": "Development",
+          "enum": ["Debug", "DebugGame", "Development", "Shipping", "Test"],
+          "description": "Build configuration for compile commands generation.",
+          "scope": "window"
+        },
+        "unrealCpp.clangdPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the clangd executable. Auto-detected from PATH and common install locations if empty.",
+          "scope": "machine"
+        },
+        "unrealCpp.clangdArguments": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [
+            "--background-index",
+            "--background-index-priority=low",
+            "--clang-tidy=0",
+            "--header-insertion=never",
+            "--completion-style=detailed",
+            "--limit-results=100",
+            "--pch-storage=disk",
+            "--log=error"
+          ],
+          "description": "Additional arguments passed to clangd.",
+          "scope": "window"
+        },
+        "unrealCpp.autoRegenerateCompileCommands": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically regenerate compile_commands.json when build files change.",
+          "scope": "window"
+        },
+        "unrealCpp.trace.server": {
+          "type": "string",
+          "default": "off",
+          "enum": ["off", "messages", "verbose"],
+          "description": "Trace LSP communication (for debugging).",
+          "scope": "window"
+        },
+        "unrealCpp.showInStatusBar": {
+          "type": "string",
+          "default": "always",
+          "enum": ["always", "never", "onError"],
+          "description": "When to show the status bar item.",
+          "scope": "window"
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "unrealCpp.restartLanguageServer",
+          "when": "unrealCpp.active"
+        },
+        {
+          "command": "unrealCpp.regenerateCompileCommands",
+          "when": "unrealCpp.active"
+        },
+        {
+          "command": "unrealCpp.clearIndex",
+          "when": "unrealCpp.active"
+        },
+        {
+          "command": "unrealCpp.showIndexStatus",
+          "when": "unrealCpp.active"
+        },
+        {
+          "command": "unrealCpp.runUHT",
+          "when": "unrealCpp.active"
+        },
+        {
+          "command": "unrealCpp.switchTarget",
+          "when": "unrealCpp.active"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "build:dev": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "lint": "eslint src --ext .ts",
+    "test:unit": "jest --testPathPattern='test/unit'",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.0.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.19.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.2.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

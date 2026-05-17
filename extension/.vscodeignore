@@ -1,0 +1,23 @@
+.vscode/**
+.vscode-test/**
+node_modules/**
+out/**
+src/**
+test/**
+.eslintrc.json
+.eslintignore
+tsconfig.json
+jest.config.json
+webpack.config.js
+**/*.ts
+**/*.map
+**/.gitignore
+CHANGELOG.md
+vsc-extension-quickstart.md
+
+# Keep these in the .vsix:
+# dist/          (compiled extension)
+# resources/     (default .clangd template)
+# package.json
+# README.md
+# LICENSE

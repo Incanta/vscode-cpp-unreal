@@ -1,0 +1,9 @@
+{
+  "description": "Reference benchmark: find-references on a commonly-used UE base class.",
+  "note": "Update relPath, line, character to match your test project layout.",
+  "relPath": "Source/ShooterGame/Public/Player/ShooterCharacter.h",
+  "line": 15,
+  "character": 8,
+  "target": "AShooterCharacter",
+  "expectedResultCountMin": 5
+}

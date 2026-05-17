@@ -1,0 +1,9 @@
+{
+  "description": "Reference benchmark: completion inside a UCLASS method body.",
+  "note": "Update relPath, line, character to a point after 'this->' inside a UCLASS method.",
+  "relPath": "Source/ShooterGame/Private/Player/ShooterCharacter.cpp",
+  "line": 100,
+  "character": 10,
+  "triggerCharacter": ".",
+  "expectedMinItems": 10
+}

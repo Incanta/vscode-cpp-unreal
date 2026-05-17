@@ -1,0 +1,41 @@
+# Node / extension
+node_modules/
+extension/out/
+extension/dist/
+extension/.vsix
+*.vsix
+*.js.map
+
+# Build artifacts
+build/
+out/
+dist/
+*.o
+*.obj
+*.exe
+*.dll
+*.pdb
+*.ilk
+
+# Cache and index files generated during development
+compile_commands.json
+.cache/
+
+# Benchmark results (committed separately with annotation)
+bench/results/local/
+
+# IDE
+.vs/
+.vscode/settings.json
+*.user
+*.suo
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Secrets / env
+.env
+.env.local

@@ -1,0 +1,9 @@
+{
+  "description": "Reference benchmark: go-to-definition on a common UE class member.",
+  "note": "Update relPath, line, character to match your test project layout.",
+  "relPath": "Source/ShooterGame/Private/Player/ShooterCharacter.cpp",
+  "line": 42,
+  "character": 12,
+  "target": "AActor::GetWorld",
+  "expectedResultCount": 1
+}

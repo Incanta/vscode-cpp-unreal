@@ -1,0 +1,47 @@
+# .clangd — Default clangd configuration template for UE5 projects.
+# Copy to your project root (next to *.uproject) and adjust as needed.
+# Full documentation: https://github.com/Incanta/vscode-cpp-unreal/blob/main/docs/clangd-config.md
+
+CompileFlags:
+  Add:
+    - -std=c++17
+    - -Wno-unknown-pragmas
+    - -Wno-ignored-attributes
+    - -Wno-ignored-calling-convention
+    - -Wno-microsoft-template
+    - -Wno-microsoft-enum-value
+    # Suppress UE's deliberate use of deprecated features
+    - -Wno-deprecated-declarations
+  Remove:
+    - /Zc:strictStrings-
+    - /Zc:inline
+    - /Zc:forScope
+    - /GR-
+    - /EHsc
+    - /d1FastFail
+    - /d2ssa-pre
+    - /experimental:external
+    - /external:anglebrackets
+    - /external:W0
+    - /wd4577
+    - /wd4996
+    - /Ob3
+
+Diagnostics:
+  Suppress:
+    - pp_including_mainfile_in_preamble
+    - inconsistent-missing-override
+    - microsoft-pure-definition
+  UnusedIncludes: None
+
+Index:
+  Background: Build
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+
+Hover:
+  ShowAKA: true

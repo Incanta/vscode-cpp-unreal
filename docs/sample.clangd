@@ -1,0 +1,37 @@
+# Sample .clangd configuration for Unreal Engine 5 projects.
+# Place this file as .clangd in your UE project root (alongside the .uproject).
+# The extension deploys an equivalent file automatically on first activation.
+
+CompileFlags:
+  # Treat all headers as C++ (UE has headers without extensions in some plugins)
+  Add:
+    - -std=c++17
+    # Silence MSVC-specific warnings clang doesn't fully model
+    - -Wno-unknown-pragmas
+    - -Wno-ignored-attributes
+    # UE uses __cdecl which clang on Windows understands but warns about
+    - -Wno-ignored-calling-convention
+    # UE's FORCEINLINE expands to __forceinline
+    - -Wno-microsoft-template
+
+  # Compiler-specific flags UBT adds that clang doesn't understand
+  Remove:
+    - /Zc:strictStrings-
+    - /Zc:inline
+    - /Zc:forScope
+    - /GR-
+    - /EHsc
+    - /d1FastFail
+    - /d2ssa-pre
+    - /experimental:external
+    - /external:anglebrackets
+    - /external:W0
+
+Diagnostics:
+  # Suppress diagnostics in UE engine headers (too noisy, not actionable)
+  Suppress:
+    - pp_including_mainfile_in_preamble
+    - inconsistent-missing-override
+
+Index:
+  Background: Build

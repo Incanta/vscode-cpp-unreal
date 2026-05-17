@@ -1,0 +1,64 @@
+{
+  "_comment": "Placeholder baseline — replace with real Rider measurements before using CI perf gate.",
+  "timestamp": "REPLACE_WITH_ACTUAL_DATE",
+  "tool": "Rider for Unreal",
+  "project": "REPLACE_WITH_PROJECT_PATH",
+  "scenarios": [
+    {
+      "scenario": "cold-open",
+      "iterations": 3,
+      "p50": 0,
+      "p95": 0,
+      "min": 0,
+      "max": 0,
+      "mean": 0,
+      "_note": "Run bench/run.js --scenario=cold-open against Rider and fill in"
+    },
+    {
+      "scenario": "warm-open",
+      "iterations": 3,
+      "p50": 0,
+      "p95": 0,
+      "min": 0,
+      "max": 0,
+      "mean": 0
+    },
+    {
+      "scenario": "goto-def",
+      "iterations": 3,
+      "p50": 0,
+      "p95": 0,
+      "min": 0,
+      "max": 0,
+      "mean": 0
+    },
+    {
+      "scenario": "find-refs",
+      "iterations": 3,
+      "p50": 0,
+      "p95": 0,
+      "min": 0,
+      "max": 0,
+      "mean": 0
+    },
+    {
+      "scenario": "completion",
+      "iterations": 3,
+      "p50": 0,
+      "p95": 0,
+      "min": 0,
+      "max": 0,
+      "mean": 0
+    },
+    {
+      "scenario": "memory",
+      "iterations": 1,
+      "p50": 0,
+      "p95": 0,
+      "min": 0,
+      "max": 0,
+      "mean": 0,
+      "_unit": "KB RSS"
+    }
+  ]
+}
